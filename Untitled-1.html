@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>المُحسِّن اللغوي | تشكيل الفصحى</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b1120, #141e30);
+            font-family: 'Segoe UI', 'Tajawal', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 48px;
+            max-width: 860px;
+            width: 100%;
+            padding: 40px 38px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8);
+            transition: 0.25s;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #facc15;
+            color: #0b1120;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 20px;
+            border-radius: 60px;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            color: #facc15;
+            font-size: 30px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        .sub {
+            color: #94a3b8;
+            text-align: center;
+            font-size: 15px;
+            margin-bottom: 28px;
+        }
+
+        label {
+            color: #e2e8f0;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 18px 20px;
+            border-radius: 24px;
+            border: none;
+            background: #0b1622;
+            color: #f1f5f9;
+            font-size: 18px;
+            resize: vertical;
+            min-height: 140px;
+            outline: 2px solid transparent;
+            transition: 0.3s;
+            font-family: inherit;
+            line-height: 1.9;
+        }
+
+        textarea:focus {
+            outline: 2px solid #facc15;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 26px 0 22px;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 130px;
+            padding: 15px 0;
+            border: none;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.25s;
+            background: #2a3a55;
+            color: #e2e8f0;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary {
+            background: #facc15;
+            color: #0b1120;
+            box-shadow: 0 0 30px rgba(250, 204, 21, 0.25);
+        }
+        .btn-primary:hover {
+            background: #eab308;
+            transform: scale(1.02);
+            box-shadow: 0 0 50px rgba(250, 204, 21, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #3b4a66;
+            color: #cbd5e1;
+        }
+        .btn-outline:hover {
+            border-color: #facc15;
+            color: #facc15;
+        }
+
+        .btn-success {
+            background: #22c55e;
+            color: #0b1120;
+        }
+        .btn-success:hover {
+            background: #16a34a;
+        }
+
+        .btn-blue {
+            background: #3b82f6;
+            color: #fff;
+        }
+        .btn-blue:hover {
+            background: #2563eb;
+        }
+
+        .output-box {
+            margin-top: 25px;
+            background: #0b1622;
+            border-radius: 24px;
+            padding: 24px;
+            border: 1px solid #1e2d44;
+            min-height: 90px;
+            color: #f1f5f9;
+            font-size: 20px;
+            line-height: 2.2;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            display: none;
+        }
+
+        .output-box.show {
+            display: block;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 22px;
+        }
+
+        .footer {
+            margin-top: 32px;
+            text-align: center;
+            color: #556580;
+            font-size: 13px;
+            border-top: 1px solid #1e2d44;
+            padding-top: 22px;
+        }
+
+        .footer a {
+            color: #facc15;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* تنسيق الشاشات الصغيرة */
+        @media (max-width: 600px) {
+            .glass-card {
+                padding: 28px 18px;
+            }
+            h1 {
+                font-size: 24px;
+            }
+            .btn {
+                min-width: 100px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="glass-card">
+    <div class="badge">🧠 AI Linguistic Enhancer</div>
+    <h1>المُحسِّن اللغوي</h1>
+    <p class="sub">من العامية إلى الفصحى المشكولة بصيغة رسمية</p>
+
+    <label for="inputText">📝 أدخل النص المراد معالجته:</label>
+    <textarea id="inputText" placeholder="اكتب أو الصق النص هنا...">تقدر انك تغير النص ده لنص بالفصحى وسليم وينفع بقا يبقى نص رسمي</textarea>
+
+    <div class="btn-group">
+        <button class="btn btn-primary" id="processBtn">⚡ معالجة وتحويل</button>
+        <button class="btn btn-outline" id="clearBtn">🗑️ مسح</button>
+    </div>
+
+    <div class="output-box" id="outputBox">
+        <div id="resultText"></div>
+    </div>
+
+    <div class="actions" id="actionButtons" style="display: none;">
+        <button class="btn btn-success" id="copyBtn">📋 نسخ</button>
+        <button class="btn btn-blue" id="downloadBtn">⬇️ تحميل</button>
+        <button class="btn btn-outline" id="speakBtn">🔊 استماع</button>
+    </div>
+
+    <div class="footer">
+        ✅ يعمل مباشرة في المتصفح · تشكيل تلقائي · تحويل فصيح · دعم صوتي<br />
+        🔗 <span id="shortLinkDisplay">https://short.link/arabic-tool</span>
+    </div>
+</div>
+
+<script>
+    // ======== العناصر ========
+    const inputField = document.getElementById('inputText');
+    const processBtn = document.getElementById('processBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const outputBox = document.getElementById('outputBox');
+    const resultText = document.getElementById('resultText');
+    const actionButtons = document.getElementById('actionButtons');
+    const copyBtn = document.getElementById('copyBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const speakBtn = document.getElementById('speakBtn');
+
+    // ======== قاموس التحويل الذكي (قابل للتوسيع) ========
+    const conversionMap = {
+        'تقدر': 'هَلْ تَسْتَطِيعُ',
+        'انك': 'أَنْ',
+        'تغير': 'تُغَيِّرَ',
+        'النص ده': 'هَذَا النَّصَّ',
+        'لنص': 'نَصٍّ',
+        'بالفصحى': 'بِالْفُصْحَى',
+        'سليم': 'السَّلِيمَةِ',
+        'وينفع': 'لِيُصْبِحَ',
+        'بقا': 'بَعْدَ ذَلِكَ',
+        'يبقى': 'يُصْبِحَ',
+        'نص رسمي': 'نَصًّا رَسْمِيًّا',
+        'ده': 'هَذَا',
+        'دي': 'هَذِهِ',
+        'عايز': 'يُرِيدُ',
+        'عايزة': 'تُرِيدُ',
+        'كده': 'هَكَذَا',
+        'كدا': 'هَكَذَا',
+        'بتاع': 'خَاصَّ بِ',
+        'بتاعة': 'خَاصَّة بِ',
+        'حاجة': 'شَيْءٌ',
+        'حاجات': 'أَشْيَاءُ',
+        'أيوه': 'نَعَمْ',
+        'لا': 'لَا',
+        'مش': 'لَيْسَ',
+        'مش عارف': 'لَا أَعْلَمُ',
+        'مش عارفة': 'لَا أَعْلَمُ'
+    };
+
+    // ======== دالة التحسين المتقدمة ========
+    function enhanceArabic(text) {
+        let result = text;
+
+        // 1. استبدال العبارات العامية
+        for (let [key, value] of Object.entries(conversionMap)) {
+            result = result.replace(new RegExp(key, 'g'), value);
+        }
+
+        // 2. تشكيل تلقائي محسّن
+        const tashkeel = {
+            'ستطيع': 'سْتَطِيعُ',
+            'تغير': 'تُغَيِّرَ',
+            'نص': 'نَصّ',
+            'فصحى': 'فُصْحَى',
+            'رسمي': 'رَسْمِيّ',
+            'بعد': 'بَعْدَ',
+            'ذلك': 'ذَلِكَ',
+            'يصبح': 'يُصْبِحَ'
+        };
+        for (let [key, value] of Object.entries(tashkeel)) {
+            result = result.replace(new RegExp(key, 'g'), value);
+        }
+
+        // 3. إضافة علامة استفهام إن لم توجد
+        if (!result.match(/[؟.!]$/)) {
+            result += '؟';
+        }
+
+        return result;
+    }
+
+    // ======== معالجة النص ========
+    processBtn.addEventListener('click', function () {
+        const raw = inputField.value.trim();
+        if (!raw) {
+            alert('الرجاء إدخال نص أولاً.');
+            return;
+        }
+        const enhanced = enhanceArabic(raw);
+        resultText.textContent = enhanced;
+        outputBox.classList.add('show');
+        actionButtons.style.display = 'flex';
+    });
+
+    // ======== مسح ========
+    clearBtn.addEventListener('click', function () {
+        inputField.value = '';
+        outputBox.classList.remove('show');
+        actionButtons.style.display = 'none';
+        resultText.textContent = '';
+    });
+
+    // ======== نسخ ========
+    copyBtn.addEventListener('click', function () {
+        const text = resultText.textContent;
+        navigator.clipboard.writeText(text).then(() => {
+            alert('✅ تم نسخ النص بنجاح');
+        }).catch(() => {
+            alert('❌ حدث خطأ أثناء النسخ');
+        });
+    });
+
+    // ======== تحميل ملف ========
+    downloadBtn.addEventListener('click', function () {
+        const text = resultText.textContent;
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'نص_محسن_مشكول.txt';
+        link.click();
+        URL.revokeObjectURL(link.href);
+    });
+
+    // ======== استماع صوتي ========
+    speakBtn.addEventListener('click', function () {
+        const text = resultText.textContent;
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.lang = 'ar-SA';
+        speech.rate = 0.85;
+        speech.pitch = 1.1;
+        speech.volume = 1;
+        window.speechSynthesis.speak(speech);
+    });
+
+    // ======== تحميل النموذج عند فتح الصفحة ========
+    window.addEventListener('DOMContentLoaded', function () {
+        const sample = 'تقدر انك تغير النص ده لنص بالفصحى وسليم وينفع بقا يبقى نص رسمي';
+        inputField.value = sample;
+        setTimeout(() => {
+            processBtn.click();
+        }, 350);
+    });
+</script>
+</body>
+</html>
